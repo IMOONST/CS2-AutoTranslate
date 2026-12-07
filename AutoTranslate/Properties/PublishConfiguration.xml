@@ -65,9 +65,13 @@ With an online engine, **only the texts to be translated** are sent to the servi
 	<Tag Value="Code Mod" />
 	<ExternalLink Type="github" Url="https://github.com/IMOONST/CS2-AutoTranslate" />
 	<ExternalLink Type="paypal" Url="https://paypal.me/MeshaalFayez" />
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 	<GameVersion Value="1.6.*" />
 	<ChangeLog>
+1.0.1 - Game update
+
+- Rebuilt and checked for game version 1.6.4.
+
 1.0.0 - First release
 
 - Automatic translation of other mods and of any untranslated text on screen, into 43 languages, with five engine choices.
