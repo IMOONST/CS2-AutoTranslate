@@ -65,9 +65,13 @@ With an online engine, **only the texts to be translated** are sent to the servi
 	<Tag Value="Code Mod" />
 	<ExternalLink Type="github" Url="https://github.com/IMOONST/CS2-AutoTranslate" />
 	<ExternalLink Type="paypal" Url="https://paypal.me/MeshaalFayez" />
-	<ModVersion Value="1.0.1" />
-	<GameVersion Value="1.6.*" />
+	<ModVersion Value="1.0.2" />
+	<GameVersion Value="1.7.*" />
 	<ChangeLog>
+1.0.2 - Game update 1.7
+
+- Rebuilt and checked for game version 1.7.0.
+
 1.0.1 - Game update
 
 - Rebuilt and checked for game version 1.6.4.
