@@ -144,5 +144,7 @@
  "Use the click mode on a mod's window or options page to choose it.": "クリックモードで MOD のウィンドウまたはオプション画面をクリックして選択します。",
  "Translate ({name})": "翻訳する（{name}）",
  "Translate": "翻訳する",
- "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "選んだ MOD のみ：フローティングボタンのクリックモードで MOD を選ぶまで何も翻訳されません（ウィンドウまたはオプション画面をクリックして言語を選択）。選ぶと、その MOD のウィンドウとオプションを含むすべてのテキストが翻訳されます。すべて：あなたの言語がないすべての MOD を翻訳します（選んだ MOD は原文のままや別の言語にもできます）。"
+ "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "選んだ MOD のみ：フローティングボタンのクリックモードで MOD を選ぶまで何も翻訳されません（ウィンドウまたはオプション画面をクリックして言語を選択）。選ぶと、その MOD のウィンドウとオプションを含むすべてのテキストが翻訳されます。すべて：あなたの言語がないすべての MOD を翻訳します（選んだ MOD は原文のままや別の言語にもできます）。",
+ "Also translate the game's menus": "ゲーム本体のメニューも翻訳",
+ "With \"Everything\": the game's own menus, panels, tooltips and names are translated too, when the game has no version in your language (for example Arabic). The first time this takes a while; every translation is saved and never sent again.": "「すべて」のとき：ゲームにあなたの言語版がない場合（例：アラビア語）、ゲーム本体のメニュー、パネル、ツールチップ、名前も翻訳します。初回は時間がかかります。翻訳はすべて保存され、二度と送信されません。"
 }

@@ -31,6 +31,8 @@ namespace AutoTranslate.Core
         public bool Interfaces;
         /// <summary>Only the mods and windows the player picked are translated.</summary>
         public bool ChosenOnly;
+        /// <summary>"Everything" also covers the game's own texts.</summary>
+        public bool Game;
         public ProviderOptions Provider = new ProviderOptions();
 
         public bool SameAs(ServiceConfig other)
@@ -41,6 +43,7 @@ namespace AutoTranslate.Core
                 && Reason == other.Reason
                 && Interfaces == other.Interfaces
                 && ChosenOnly == other.ChosenOnly
+                && Game == other.Game
                 && Provider.Kind == other.Provider.Kind
                 && Provider.ApiKey == other.Provider.ApiKey
                 && Provider.ServiceUrl == other.Provider.ServiceUrl
@@ -56,6 +59,7 @@ namespace AutoTranslate.Core
                 && Target == other.Target
                 && Reason == other.Reason
                 && ChosenOnly == other.ChosenOnly
+                && Game == other.Game
                 && Provider.Kind == other.Provider.Kind
                 && Provider.ApiKey == other.Provider.ApiKey
                 && Provider.ServiceUrl == other.Provider.ServiceUrl
@@ -147,6 +151,7 @@ namespace AutoTranslate.Core
 
             config.Interfaces = setting.TranslateInterfaces;
             config.ChosenOnly = setting.Scope == Setting.TranslateScope.ChosenOnly;
+            config.Game = !config.ChosenOnly && setting.TranslateGame;
             config.Provider = new ProviderOptions
             {
                 Kind = setting.Provider,

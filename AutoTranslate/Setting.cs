@@ -68,6 +68,11 @@ namespace AutoTranslate
         [SettingsUISection(kSection, kGeneralGroup)]
         public TranslateScope Scope { get; set; }
 
+        /// <summary>With "Everything": also the game's own menus and texts (when the game is not already in the target language).</summary>
+        [SettingsUIHideByCondition(typeof(Setting), nameof(IsTranslateGameHidden))]
+        [SettingsUISection(kSection, kGeneralGroup)]
+        public bool TranslateGame { get; set; }
+
         [SettingsUISection(kSection, kGeneralGroup)]
         public TargetLanguageMode TargetMode { get; set; }
 
@@ -119,7 +124,7 @@ namespace AutoTranslate
         [SettingsUIHidden]
         public int SettingsRevision { get; set; }
 
-        private const int kSettingsRevision = 2;
+        private const int kSettingsRevision = 3;
 
         /// <summary>
         /// Upgrades saved settings once: version 1 defaulted to Google's free endpoint, which blocks bulk use; players
@@ -129,6 +134,8 @@ namespace AutoTranslate
         {
             if (SettingsRevision >= kSettingsRevision) return;
             if (Provider == ProviderKind.GoogleFree) Provider = ProviderKind.FreeAuto;
+            // Revision 3 added "Also translate the game's menus" (on by default, only used with "Everything").
+            if (SettingsRevision < 3) TranslateGame = true;
             SettingsRevision = kSettingsRevision;
             ApplyAndSave();
         }
@@ -284,6 +291,8 @@ namespace AutoTranslate
 
         public bool IsManualLanguageHidden() => TargetMode != TargetLanguageMode.Manual;
 
+        public bool IsTranslateGameHidden() => Scope != TranslateScope.Everything;
+
         private bool IsFreeEngine => Provider == ProviderKind.GoogleFree || Provider == ProviderKind.FreeAuto;
         public bool IsApiKeyHidden() => IsFreeEngine;
 
@@ -338,6 +347,7 @@ namespace AutoTranslate
             ManualLanguage = "ar";
             InterfaceLanguage = "auto";
             TranslateInterfaces = true;
+            TranslateGame = true;
             ShowFloatingButton = true;
             ButtonX = -1;
             ButtonY = -1;
@@ -589,6 +599,12 @@ namespace AutoTranslate
                 "كل شيء: يُترجم كل مود ما فيه لغتك (والمودات اللي تختارها تقدر تبقيها بالأصل أو بلغة ثانية).");
             Add(s.GetEnumValueLocaleID(Setting.TranslateScope.ChosenOnly), "Only the mods I choose", "بس المودات اللي أختارها");
             Add(s.GetEnumValueLocaleID(Setting.TranslateScope.Everything), "Everything", "كل شيء");
+
+            Option(nameof(Setting.TranslateGame), "Also translate the game's menus", "ترجمة قوائم اللعبة نفسها",
+                "With \"Everything\": the game's own menus, panels, tooltips and names are translated too, when the game has no version in your language (for example Arabic). " +
+                "The first time this takes a while; every translation is saved and never sent again.",
+                "مع «كل شيء»: تُترجم قوائم اللعبة نفسها ولوحاتها وتلميحاتها وأسماؤها أيضاً، إذا ما كان للعبة نسخة بلغتك (مثل العربي). " +
+                "أول مرة تأخذ وقت، وكل ترجمة تنحفظ وما تنرسل مرة ثانية.");
 
             Option(nameof(Setting.TargetMode), "Target language", "اللغة الهدف",
                 "Automatic: the game's language when it is not English; otherwise the Windows language when it is not English; otherwise nothing is translated. " +

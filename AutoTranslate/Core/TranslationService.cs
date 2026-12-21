@@ -571,6 +571,9 @@ namespace AutoTranslate.Core
         /// <summary>Only the mods and windows the player picked are translated (see <see cref="Exclusions.MainLanguage"/>).</summary>
         public bool ChosenOnly => m_Config != null && m_Config.ChosenOnly;
 
+        /// <summary>The game's own texts are translated too ("Everything" with "Also translate the game's menus").</summary>
+        public bool TranslateGame => m_Config != null && !m_Config.ChosenOnly && m_Config.Game;
+
         internal void SetModLanguageTexts(Dictionary<string, string> texts) => m_ModLanguageTexts = texts ?? new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>

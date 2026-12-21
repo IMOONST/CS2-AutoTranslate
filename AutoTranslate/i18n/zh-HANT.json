@@ -144,5 +144,7 @@
  "Use the click mode on a mod's window or options page to choose it.": "在點擊模式下點擊模組的視窗或選項頁面即可選擇它。",
  "Translate ({name})": "翻譯（{name}）",
  "Translate": "翻譯",
- "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "僅我選擇的模組：在用懸浮按鈕的點擊模式選擇模組之前不會翻譯任何內容（點擊它的視窗或選項頁面並選擇語言）；選擇後，該模組的所有文字（視窗和選項）都會被翻譯。全部：翻譯所有不含你的語言的模組（你選擇的模組仍可保留原文或設為其他語言）。"
+ "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "僅我選擇的模組：在用懸浮按鈕的點擊模式選擇模組之前不會翻譯任何內容（點擊它的視窗或選項頁面並選擇語言）；選擇後，該模組的所有文字（視窗和選項）都會被翻譯。全部：翻譯所有不含你的語言的模組（你選擇的模組仍可保留原文或設為其他語言）。",
+ "Also translate the game's menus": "同時翻譯遊戲選單",
+ "With \"Everything\": the game's own menus, panels, tooltips and names are translated too, when the game has no version in your language (for example Arabic). The first time this takes a while; every translation is saved and never sent again.": "選擇「全部」時：如果遊戲沒有你的語言版本（例如阿拉伯語），遊戲本身的選單、面板、提示和名稱也會被翻譯。第一次需要一些時間；每條翻譯都會儲存，不會再次傳送。"
 }

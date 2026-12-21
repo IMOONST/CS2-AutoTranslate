@@ -129,6 +129,15 @@ namespace AutoTranslate.Core
         private string m_SourceLocale;
         private string m_InjectedTarget = "";
         private string m_GameTextsSignature;
+        /// <summary>
+        /// The game's own English texts by key, kept from the first read: once a translation is written into the active
+        /// dictionary (which may be the en-US one) the dictionary no longer holds the original.
+        /// </summary>
+        private readonly Dictionary<string, string> m_GameOriginals = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>Keys of the last scan that are the game's own texts (not a mod's).</summary>
+        private readonly HashSet<string> m_GameKeys = new HashSet<string>(StringComparer.Ordinal);
+        /// <summary>The "mod" the game's own texts are listed under (name "Game" in the exclusion list).</summary>
+        private readonly ModEntry m_GameEntry = new ModEntry { AssemblyName = "Game", DisplayName = "Cities: Skylines II", Title = "Cities: Skylines II", IsMod = false, Attribution = "game" };
 
         private sealed class KeyInfo
         {
@@ -897,6 +906,9 @@ namespace AutoTranslate.Core
                 }
             }
 
+            // 3b. The game's own texts ("Everything" with "Also translate the game's menus").
+            ScanGameTexts(target, exclusions);
+
             foreach (var info in m_Keys.Values)
             {
                 info.NotChosen = chosenOnly && !info.Excluded && (info.Mod == null || !info.Mod.Chosen);
@@ -909,7 +921,9 @@ namespace AutoTranslate.Core
             // 4. The mod list for the options page and the export.
             var list = new List<ModEntry>();
             int excludedMods = 0;
-            foreach (var mod in catalog.Used)
+            var listed = new List<ModEntry>(catalog.Used);
+            if (m_GameKeys.Count > 0) listed.Add(m_GameEntry);
+            foreach (var mod in listed)
             {
                 if (mod.TextCount == 0) continue;
                 list.Add(mod);
@@ -921,6 +935,74 @@ namespace AutoTranslate.Core
             s_ExcludedMods = excludedMods;
             m_Service.SetExcludedModTexts(excludedValues);
             m_Service.SetModLanguageTexts(languageValues);
+        }
+
+        /// <summary>
+        /// Adds the game's own keys (the en-US dictionary) that no mod has, so "Everything" also translates the game's
+        /// menus. Skipped when the game is already shown in the target language (it has its own translation then).
+        /// </summary>
+        private void ScanGameTexts(string target, Exclusions exclusions)
+        {
+            m_GameKeys.Clear();
+            m_GameEntry.TextCount = 0;
+            m_GameEntry.Language = null;
+            m_GameEntry.Chosen = false;
+            if (!m_Service.TranslateGame) return;
+
+            // When the game is shown in the target language (its own locale or a community one), only the texts that
+            // locale leaves in English are translated.
+            LocalizationDictionary activeDictionary = null;
+            var active = SafeActiveLocale();
+            if (active != null)
+            {
+                string activeLanguage = null;
+                try { activeLanguage = LanguageCodes.FromLocaleId(active); }
+                catch (Exception) { /* unknown id */ }
+                if (TextRules.SameLanguage(activeLanguage ?? active, target))
+                {
+                    try { activeDictionary = m_Loc.activeDictionary; }
+                    catch (Exception) { /* none */ }
+                }
+            }
+
+            m_GameEntry.Excluded = exclusions.IsExcludedMod(m_GameEntry.AssemblyName, m_GameEntry.DisplayName, m_GameEntry.Title);
+            var language2 = m_GameEntry.Excluded ? null : exclusions.LanguageForMod(m_GameEntry.AssemblyName, m_GameEntry.DisplayName, m_GameEntry.Title);
+            m_GameEntry.Chosen = !string.IsNullOrEmpty(language2);
+            if (language2 == Exclusions.MainLanguage) language2 = null;
+            m_GameEntry.Language = string.IsNullOrEmpty(language2) || TextRules.SameLanguage(language2, target) ? null : language2;
+
+            var fallback = LocalizationAccess.FallbackDictionary(m_Loc);
+            if (fallback == null) return;
+            try
+            {
+                foreach (var pair in fallback.entries)
+                {
+                    var key = pair.Key;
+                    if (string.IsNullOrEmpty(key) || m_Keys.ContainsKey(key)) continue;
+                    string english;
+                    if (m_Written.ContainsKey(key))
+                    {
+                        // Our translation is in the dictionary now: use the original kept earlier.
+                        if (!m_GameOriginals.TryGetValue(key, out english)) continue;
+                    }
+                    else
+                    {
+                        english = pair.Value;
+                        if (string.IsNullOrEmpty(english)) continue;
+                        m_GameOriginals[key] = english;
+                        // Already in the target language through the active locale.
+                        if (activeDictionary != null && !ReferenceEquals(activeDictionary, fallback)
+                            && activeDictionary.TryGetValue(key, out var shown) && !string.IsNullOrEmpty(shown)
+                            && !string.Equals(shown, english, StringComparison.Ordinal)) continue;
+                    }
+                    m_Keys[key] = new KeyInfo { English = english, EnglishRank = 0, Mod = m_GameEntry, Excluded = m_GameEntry.Excluded };
+                    m_GameKeys.Add(key);
+                }
+            }
+            catch (Exception e)
+            {
+                Mod.Log.Warn($"Reading the game's own texts failed: {e.Message}");
+            }
         }
 
         /// <summary>Decides each key's text in the target language (or queues it), into <see cref="m_Desired"/>.</summary>
@@ -1073,6 +1155,12 @@ namespace AutoTranslate.Core
             {
                 foreach (var pair in dictionary.entries)
                 {
+                    if (m_GameKeys.Contains(pair.Key))
+                    {
+                        // A game text this mod translates: the original stays known as the game's.
+                        if (m_GameOriginals.TryGetValue(pair.Key, out var original)) texts.Add(original);
+                        continue;
+                    }
                     if (string.IsNullOrEmpty(pair.Value) || m_Keys.ContainsKey(pair.Key) || m_Written.ContainsKey(pair.Key)) continue;
                     texts.Add(pair.Value);
                 }

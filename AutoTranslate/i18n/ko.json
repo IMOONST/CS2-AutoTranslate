@@ -144,5 +144,7 @@
  "Use the click mode on a mod's window or options page to choose it.": "클릭 모드에서 모드의 창이나 옵션 페이지를 클릭해 선택하세요.",
  "Translate ({name})": "번역 ({name})",
  "Translate": "번역",
- "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "선택한 모드만: 플로팅 버튼의 클릭 모드로 모드를 선택하기 전에는 아무것도 번역하지 않습니다(모드의 창이나 옵션 페이지를 클릭하고 언어 선택). 선택하면 그 모드의 창과 옵션 등 모든 텍스트가 번역됩니다. 전체: 사용자의 언어가 없는 모든 모드를 번역합니다(선택한 모드는 원문 그대로 두거나 다른 언어로 설정할 수 있음)."
+ "Only the mods I choose: nothing is translated until you pick a mod with the floating button's click mode (click its window or its options page and choose a language); then all of that mod's texts are translated, its windows and its options. Everything: every mod without your language is translated (the mods you pick can still be kept original or set to another language).": "선택한 모드만: 플로팅 버튼의 클릭 모드로 모드를 선택하기 전에는 아무것도 번역하지 않습니다(모드의 창이나 옵션 페이지를 클릭하고 언어 선택). 선택하면 그 모드의 창과 옵션 등 모든 텍스트가 번역됩니다. 전체: 사용자의 언어가 없는 모든 모드를 번역합니다(선택한 모드는 원문 그대로 두거나 다른 언어로 설정할 수 있음).",
+ "Also translate the game's menus": "게임 메뉴도 번역",
+ "With \"Everything\": the game's own menus, panels, tooltips and names are translated too, when the game has no version in your language (for example Arabic). The first time this takes a while; every translation is saved and never sent again.": "\"모두\"일 때: 게임에 사용자 언어 버전이 없으면(예: 아랍어) 게임 자체의 메뉴, 패널, 툴팁, 이름도 번역합니다. 처음에는 시간이 걸리며, 모든 번역은 저장되어 다시 전송되지 않습니다."
 }
